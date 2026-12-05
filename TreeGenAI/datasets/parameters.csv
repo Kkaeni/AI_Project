@@ -1,0 +1,4 @@
+image,tree_name,seed,trunk_length,branch_length,branch_count,ortho_width
+TREE_A.png,TREE_A,29,10.0,0.8,8,20.755210075201468
+TREE_B.png,TREE_B,74,15.0,1.5,12,80.91921520233154
+TREE_C.png,TREE_C,23,7.0,2.0,5,56.178012466430665

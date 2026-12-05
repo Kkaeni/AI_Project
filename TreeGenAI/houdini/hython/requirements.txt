@@ -1,0 +1,3 @@
+# Match the RPC server bundled with Houdini 22.0.508.
+rpyc==4.1.0
+future==1.0.0

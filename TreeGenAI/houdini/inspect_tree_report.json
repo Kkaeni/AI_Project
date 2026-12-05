@@ -1,0 +1,3636 @@
+{
+  "houdini_version": "22.0.508",
+  "installed_tree_types": [
+    "labs::quick_basic_tree",
+    "labs::tree_branch_generator::1.0",
+    "labs::tree_branch_generator::1.1",
+    "labs::tree_branch_generator::1.2",
+    "labs::tree_branch_placer::1.0",
+    "labs::tree_branch_placer::1.1",
+    "labs::tree_controller::1.0",
+    "labs::tree_controller::1.1",
+    "labs::tree_hierarchy::1.0",
+    "labs::tree_leaf_generator::1.0",
+    "labs::tree_simple_leaf::1.0",
+    "labs::tree_trunk_generator::1.0",
+    "labs::tree_trunk_generator::1.1"
+  ],
+  "nodes": {
+    "controller": {
+      "type": "labs::tree_controller::1.1",
+      "inputs": [],
+      "outputs": [
+        "Attributes Output"
+      ],
+      "parameters": [
+        {
+          "name": "seed",
+          "label": "Randomize",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "enable_bend",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "bend_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": -1.0
+        },
+        {
+          "name": "bend_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "bend_mult",
+          "label": "Multiply Intensity by Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_grav",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "grav_dirx",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "grav_diry",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "grav_dirz",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "grav_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": -0.05
+        },
+        {
+          "name": "gravity_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "grav_mult",
+          "label": "Multiply Intensity by Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_light",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "light_dirx",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_diry",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_dirz",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "light_mult",
+          "label": "Multiply Intensity by Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_thigmo",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "objpath1",
+          "label": "Object 1",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "thigmo_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "enable_line_noise",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "type",
+          "label": "Noise Type",
+          "type": "parmTemplateType.String",
+          "value": "pnoise"
+        },
+        {
+          "name": "line_noise_amount",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "line_noise_size",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 0.5
+        },
+        {
+          "name": "line_noise_rough",
+          "label": "Roughness",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "h",
+          "label": "Step Size",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rand",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "line_noise_offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_amount2",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "line_noise_size2",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rough2",
+          "label": "Roughness",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_rand2",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "line_noise_offset2",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp",
+          "label": "Intensity Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "enable_mesh_noise",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_type",
+          "label": "Type",
+          "type": "parmTemplateType.String",
+          "value": "anoise"
+        },
+        {
+          "name": "mesh_noise_sizex",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "mesh_noise_sizey",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_sizez",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "mesh_noise_rand",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_amount",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "mesh_noise_inherit",
+          "label": "Inherit Parent Intensity",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_",
+          "label": "Reduce Intensity Per Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_rad",
+          "label": "Multiply Intensity by Radius",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp",
+          "label": "Intensity Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0.729167), (t=1, 1))>"
+        },
+        {
+          "name": "up_angle",
+          "label": "Upward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "down_angle",
+          "label": "Downward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir_angle",
+          "label": "Directional Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dirx",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "diry",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dirz",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "up_angle2",
+          "label": "Upward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "down_angle2",
+          "label": "Downward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir_angle2",
+          "label": "Directional Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir2x",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir2y",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir2z",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "seam_options",
+          "label": "Intersection Behavior",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "bool_smooth",
+          "label": "Smooth Amount",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "blend_falloff",
+          "label": "Blend Falloff",
+          "type": "parmTemplateType.Float",
+          "value": 0.025
+        },
+        {
+          "name": "uv_blend",
+          "label": "Enable UV Blending",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "uv_blend_dist",
+          "label": "Blend Distance",
+          "type": "parmTemplateType.Float",
+          "value": 0.05
+        },
+        {
+          "name": "uv_blend_smooth",
+          "label": "Blend Falloff",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "endcaptype",
+          "label": "End Cap Type",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "capdivs",
+          "label": "Cap Divisions",
+          "type": "parmTemplateType.Int",
+          "value": 3
+        },
+        {
+          "name": "triangularpoles",
+          "label": "Triangular Poles",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "capscale",
+          "label": "End Cap Scale",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "caproundness",
+          "label": "End Cap Roundness",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "caps_",
+          "label": "Reduce Cap Resolution Per Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "branch_profile",
+          "label": "Custom Branch Profile",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "res",
+          "label": "Resolution",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "res_refine",
+          "label": "Refinement Amount",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "divs",
+          "label": "Divisions",
+          "type": "parmTemplateType.Float",
+          "value": 0.2
+        },
+        {
+          "name": "divs_",
+          "label": "Reduce Divisions Per Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "enable_disp",
+          "label": "Enable Displacement",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "disp_texture",
+          "label": "Displacement Texture",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "disp_intensity",
+          "label": "Displacement Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "subdiv_amount",
+          "label": "Subdivision Amount",
+          "type": "parmTemplateType.Int",
+          "value": 1
+        },
+        {
+          "name": "disp_reduce_toggle",
+          "label": "Reduce Resolution",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "res_count",
+          "label": "Polygon Count",
+          "type": "parmTemplateType.Int",
+          "value": 1000
+        },
+        {
+          "name": "res_tolerance",
+          "label": "Tolerance",
+          "type": "parmTemplateType.Float",
+          "value": 1e-05
+        },
+        {
+          "name": "offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lod_start",
+          "label": "Start at Level",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "enable_vis",
+          "label": "Color",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_curve",
+          "label": "Show Curves",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "bend_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "bend_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "bend_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "bend_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "gravity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "gravity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "gravity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "gravity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "gravity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "gravity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "light_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "light_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "thigmo_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "thigmo_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "thigmo_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "thigmo_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "line_noise_intensity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "line_noise_intensity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_intensity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_intensity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.7291666865348816
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        }
+      ]
+    },
+    "trunk": {
+      "type": "labs::tree_trunk_generator::1.1",
+      "inputs": [
+        "Drawn Curve Input (Optional)",
+        "Tree Controller Input (Recommended)"
+      ],
+      "outputs": [
+        "Mesh Output",
+        "Curve Output"
+      ],
+      "parameters": [
+        {
+          "name": "check_input",
+          "label": "Check Input",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "tag",
+          "label": "Tag",
+          "type": "parmTemplateType.String",
+          "value": "tree_trunk_generator1"
+        },
+        {
+          "name": "seed",
+          "label": "Randomize",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "mat_override",
+          "label": "Global Material Override",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "toggle_center",
+          "label": "Snap To Center",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "cull_length_rand_toggle",
+          "label": "Randomize Length",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "trunk_length",
+          "label": "Length",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "length_main_rand_min",
+          "label": "Min Length",
+          "type": "parmTemplateType.Float",
+          "value": 5.0
+        },
+        {
+          "name": "length_main_rand_max",
+          "label": "Max Length",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "cull_length",
+          "label": "Cull Length",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "length_rand_min",
+          "label": "Min Length Variation",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "length_rand_max",
+          "label": "Max Length Variation",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "rad",
+          "label": "Radius",
+          "type": "parmTemplateType.Float",
+          "value": 0.5
+        },
+        {
+          "name": "rad_ramp",
+          "label": "Radius Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=4 data=((t=0, 1), (t=0.173913, 0.583333), (t=0.530165, 0.416667), (t=1, 0.270833))>"
+        },
+        {
+          "name": "enablebend",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "bend",
+          "label": "Bend",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "upangle",
+          "label": "Up Vector Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "bend_start",
+          "label": "Offset Start",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "capture_length",
+          "label": "Capture Length",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_profile",
+          "label": "Bend Profile",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 1), (t=1, 1))>"
+        },
+        {
+          "name": "upvectorcontrol",
+          "label": "Up Vector Control",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "dirx",
+          "label": "Capture Direction",
+          "type": "parmTemplateType.Float",
+          "value": -0.0
+        },
+        {
+          "name": "diry",
+          "label": "Capture Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "dirz",
+          "label": "Capture Direction",
+          "type": "parmTemplateType.Float",
+          "value": -0.0
+        },
+        {
+          "name": "tropism_override",
+          "label": "Override Tropism",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_thigmo",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "objpath1",
+          "label": "Object 1",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "thigmo_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "roots_toggle",
+          "label": "Enable Roots",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "root_offset",
+          "label": "Shape Offset",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "roots_res_toggle",
+          "label": "Separate Resolution",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "roots_res",
+          "label": "Resolution",
+          "type": "parmTemplateType.Float",
+          "value": 0.05
+        },
+        {
+          "name": "root_offset_ramp",
+          "label": "Shape Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=14 data=((t=0, 0), (t=0.110647, 0.766667), (t=0.177453, 0), (t=0.231733, 0.5), (t=0.294363, 0), (t=0.392484, 0.433333), (t=0.465553, 0), (t=0.59499, 0.0666667), (t=0.653445, 0.633333), (t=0.7119, 0), (t=0.824635, 0.0333333), (t=0.849687, 0.3), (t=0.88309, 0), (t=1, 0))>"
+        },
+        {
+          "name": "root_strength_ramp",
+          "label": "Position Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 1), (t=0.361169, 0))>"
+        },
+        {
+          "name": "roll",
+          "label": "Roll",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "fulltwists",
+          "label": "Full Twists",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "incroll",
+          "label": "Partial Twist",
+          "type": "parmTemplateType.Float",
+          "value": 180.0
+        },
+        {
+          "name": "twist_ramp",
+          "label": "Twist Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "line_noise_override",
+          "label": "Override Line Noise",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_line_noise",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "type",
+          "label": "Noise Type",
+          "type": "parmTemplateType.String",
+          "value": "pnoise"
+        },
+        {
+          "name": "line_noise_amount",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_size",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rough",
+          "label": "Roughness",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "h",
+          "label": "Step Size",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rand",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "line_noise_offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_amount2",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_size2",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rough2",
+          "label": "Roughness",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_rand2",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "line_noise_offset2",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp",
+          "label": "Intensity Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "mesh_noise_override",
+          "label": "Override Mesh Noise",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_mesh_noise",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_type",
+          "label": "Type",
+          "type": "parmTemplateType.String",
+          "value": "anoise"
+        },
+        {
+          "name": "mesh_noise_sizex",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "mesh_noise_sizey",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_sizez",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "mesh_noise_rand",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_amount",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "mesh_noise_rad",
+          "label": "Multiply Intensity by Radius",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp",
+          "label": "Intensity Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "line_noise_type",
+          "label": "Type",
+          "type": "parmTemplateType.String",
+          "value": "flow"
+        },
+        {
+          "name": "meshing_override",
+          "label": "Override Meshing",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "endcaptype",
+          "label": "End Cap Type",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "capdivs",
+          "label": "Cap Divisions",
+          "type": "parmTemplateType.Int",
+          "value": 3
+        },
+        {
+          "name": "triangularpoles",
+          "label": "Triangular Poles",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "capscale",
+          "label": "End Cap Scale",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "caproundness",
+          "label": "End Cap Roundness",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "branch_profile",
+          "label": "Custom Branch Profile",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "res_override",
+          "label": "Override Resolution",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "res",
+          "label": "Resolution",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "res_refine",
+          "label": "Refinement Amount",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "divs",
+          "label": "Divisions",
+          "type": "parmTemplateType.Float",
+          "value": 0.2
+        },
+        {
+          "name": "disp_override",
+          "label": "Override Displacement",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_disp",
+          "label": "Enable Displacement",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "disp_texture",
+          "label": "Displacement Texture",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "disp_intensity",
+          "label": "Displacement Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "subdiv_amount",
+          "label": "Subdivision Amount",
+          "type": "parmTemplateType.Int",
+          "value": 1
+        },
+        {
+          "name": "disp_reduce_toggle",
+          "label": "Reduce Resolution",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "res_count",
+          "label": "Polygon Count",
+          "type": "parmTemplateType.Int",
+          "value": 1000
+        },
+        {
+          "name": "res_tolerance",
+          "label": "Tolerance",
+          "type": "parmTemplateType.Float",
+          "value": 1e-05
+        },
+        {
+          "name": "vis_override",
+          "label": "Override Visualization",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "vis_toggle",
+          "label": "Enable Visualization Color",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "colorr",
+          "label": "Color",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "colorg",
+          "label": "Color",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "colorb",
+          "label": "Color",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "rad_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "rad_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "rad_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "rad_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.17391304671764374
+        },
+        {
+          "name": "rad_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.5833333134651184
+        },
+        {
+          "name": "rad_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "rad_ramp3pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.5301645398139954
+        },
+        {
+          "name": "rad_ramp3value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.4166666567325592
+        },
+        {
+          "name": "rad_ramp3interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "rad_ramp4pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "rad_ramp4value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.2708333432674408
+        },
+        {
+          "name": "rad_ramp4interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "bend_profile1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "bend_profile1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_profile1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "bend_profile2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_profile2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_profile2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "thigmo_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "thigmo_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "thigmo_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "thigmo_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "root_offset_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.11064717918634415
+        },
+        {
+          "name": "root_offset_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.7666666507720947
+        },
+        {
+          "name": "root_offset_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp3pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.17745302617549896
+        },
+        {
+          "name": "root_offset_ramp3value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp3interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp4pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.23173277080059052
+        },
+        {
+          "name": "root_offset_ramp4value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.5
+        },
+        {
+          "name": "root_offset_ramp4interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp5pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.29436326026916504
+        },
+        {
+          "name": "root_offset_ramp5value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp5interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp6pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.3924843370914459
+        },
+        {
+          "name": "root_offset_ramp6value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.4333333373069763
+        },
+        {
+          "name": "root_offset_ramp6interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp7pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.4655532240867615
+        },
+        {
+          "name": "root_offset_ramp7value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp7interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp8pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.594989538192749
+        },
+        {
+          "name": "root_offset_ramp8value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.06666667014360428
+        },
+        {
+          "name": "root_offset_ramp8interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp9pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.6534446477890015
+        },
+        {
+          "name": "root_offset_ramp9value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.6333333253860474
+        },
+        {
+          "name": "root_offset_ramp9interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp10pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.7118998169898987
+        },
+        {
+          "name": "root_offset_ramp10value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp10interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp11pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.8246346712112427
+        },
+        {
+          "name": "root_offset_ramp11value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.03333333507180214
+        },
+        {
+          "name": "root_offset_ramp11interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp12pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.849686861038208
+        },
+        {
+          "name": "root_offset_ramp12value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.30000001192092896
+        },
+        {
+          "name": "root_offset_ramp12interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp13pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.8830897808074951
+        },
+        {
+          "name": "root_offset_ramp13value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp13interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_offset_ramp14pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "root_offset_ramp14value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_offset_ramp14interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "root_strength_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_strength_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "root_strength_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "root_strength_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.36116909980773926
+        },
+        {
+          "name": "root_strength_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "root_strength_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "twist_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "twist_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "twist_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "twist_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "twist_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "twist_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "line_noise_intensity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "line_noise_intensity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_intensity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_intensity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        }
+      ]
+    },
+    "branches": {
+      "type": "labs::tree_branch_generator::1.2",
+      "inputs": [
+        "Mesh Input (Required)",
+        "Curve Input (Required)"
+      ],
+      "outputs": [
+        "Mesh Output",
+        "Curve Output"
+      ],
+      "parameters": [
+        {
+          "name": "tag",
+          "label": "Tag",
+          "type": "parmTemplateType.String",
+          "value": "tree_branch_generator1"
+        },
+        {
+          "name": "branch_group",
+          "label": "Branch on Group",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "del_prev",
+          "label": "Delete Previous Levels",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "override_branch_lvl",
+          "label": "Override Branch Level",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "branch_lvl",
+          "label": "Branch Level",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "seed",
+          "label": "Randomize",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "check_attrib",
+          "label": "Check Attrib",
+          "type": "parmTemplateType.Int",
+          "value": 1
+        },
+        {
+          "name": "main_mode",
+          "label": "Mode",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "mode",
+          "label": "Placement Mode",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "nodes_rand",
+          "label": "Randomize Node Amount",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "num_lat",
+          "label": "Branch nodes",
+          "type": "parmTemplateType.Int",
+          "value": 8
+        },
+        {
+          "name": "nodes_min",
+          "label": "Min Branch Nodes",
+          "type": "parmTemplateType.Int",
+          "value": 5
+        },
+        {
+          "name": "nodes_max",
+          "label": "Max Branch Nodes",
+          "type": "parmTemplateType.Int",
+          "value": 10
+        },
+        {
+          "name": "lat_branch_start",
+          "label": "Start",
+          "type": "parmTemplateType.Float",
+          "value": 0.018
+        },
+        {
+          "name": "length_scale",
+          "label": "Length Scale",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "distrib_ramp",
+          "label": "Use Distribution Ramp",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "distribute_mode",
+          "label": "Distribute By",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "distribution_ramp",
+          "label": "Distribution Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 1), (t=1, 1))>"
+        },
+        {
+          "name": "up_vec",
+          "label": "Up Vector",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "custom_upx",
+          "label": "custom_up",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "custom_upy",
+          "label": "custom_up",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "custom_upz",
+          "label": "custom_up",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_branches_rand",
+          "label": "Randomize Branches Per Node",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "lat_phy_angle",
+          "label": "Branching Pattern",
+          "type": "parmTemplateType.Menu",
+          "value": 137
+        },
+        {
+          "name": "lat_phy_pattern",
+          "label": "Branching Pattern",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "phy_var",
+          "label": "Angle Variation",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "branches_per_node",
+          "label": "Branches per node",
+          "type": "parmTemplateType.Int",
+          "value": 5
+        },
+        {
+          "name": "lat_branches_min",
+          "label": "Min Branches Per Node",
+          "type": "parmTemplateType.Int",
+          "value": 5
+        },
+        {
+          "name": "lat_branches_max",
+          "label": "Max Branches Per Node",
+          "type": "parmTemplateType.Int",
+          "value": 5
+        },
+        {
+          "name": "lat_angle",
+          "label": "Branching Angle",
+          "type": "parmTemplateType.Float",
+          "value": 75.0
+        },
+        {
+          "name": "lat_angle_var",
+          "label": "Angle Variation",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "roll",
+          "label": "Roll",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "rand_roll",
+          "label": "Randomize Roll",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "angle_ramp_toggle",
+          "label": "Use Angle Ramp",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "angle_ramp",
+          "label": "Angle Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0.233333), (t=1, 1))>"
+        },
+        {
+          "name": "angle_ramp_min",
+          "label": "Min",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "angle_ramp_max",
+          "label": "Max",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_length",
+          "label": "Length",
+          "type": "parmTemplateType.Float",
+          "value": 0.8
+        },
+        {
+          "name": "lat_jitter",
+          "label": "Jitter Branch Positions",
+          "type": "parmTemplateType.Float",
+          "value": 0.5
+        },
+        {
+          "name": "lat_length_rand",
+          "label": "Length Variation",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_length_ramp",
+          "label": "Length Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=5 data=((t=0, 0), (t=0.3, 1), (t=1, 1), (t=1, 0), (t=1, 0))>"
+        },
+        {
+          "name": "inherit_length",
+          "label": "Inherit Parent Length",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "inherit_length_profile",
+          "label": "Inherited Length Profile",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "ap_branch_rand",
+          "label": "Randomize Branch Amount",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "num_ap",
+          "label": "Branches",
+          "type": "parmTemplateType.Int",
+          "value": 0
+        },
+        {
+          "name": "ap_branch_min",
+          "label": "Min Branches",
+          "type": "parmTemplateType.Int",
+          "value": 1
+        },
+        {
+          "name": "ap_branch_max",
+          "label": "Max Branches",
+          "type": "parmTemplateType.Int",
+          "value": 3
+        },
+        {
+          "name": "ap_angle",
+          "label": "Branching Angle",
+          "type": "parmTemplateType.Float",
+          "value": 55.6
+        },
+        {
+          "name": "ap_angle_var",
+          "label": "Angle Variation",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "roll2",
+          "label": "Roll",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "ap_length",
+          "label": "Length",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "ap_length_rand",
+          "label": "Length Variation",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "true",
+          "label": "True",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "ap_rad_ramp",
+          "label": "Radius Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 1), (t=1, 1))>"
+        },
+        {
+          "name": "growth_obj",
+          "label": "Growth Bounds Object",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "voxelsize",
+          "label": "Volume Resolution",
+          "type": "parmTemplateType.Float",
+          "value": 0.5
+        },
+        {
+          "name": "densityscale",
+          "label": "Points Density",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "iterations",
+          "label": "Iterations",
+          "type": "parmTemplateType.Int",
+          "value": 10
+        },
+        {
+          "name": "branch_start",
+          "label": "Branch Start",
+          "type": "parmTemplateType.Int",
+          "value": 2
+        },
+        {
+          "name": "gen_dist",
+          "label": "Branching Distance Multiplier",
+          "type": "parmTemplateType.Float",
+          "value": 1.5
+        },
+        {
+          "name": "search_radius",
+          "label": "Search Radius",
+          "type": "parmTemplateType.Float",
+          "value": 2.0
+        },
+        {
+          "name": "node_radius",
+          "label": "Node Radius",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "kill_radius",
+          "label": "Kill Radius",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "normal_strength",
+          "label": "Normal Strength",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "noise_strength",
+          "label": "Noise Strength",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "noise_offset",
+          "label": "Noise Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "gravity_strength",
+          "label": "Force 1 Strength",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "gravity_dirx",
+          "label": "Force 1 Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "gravity_diry",
+          "label": "Force 1 Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "gravity_dirz",
+          "label": "Force 1 Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "force_strength",
+          "label": "Force 2 Strength",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "force_dirx",
+          "label": "Force 2 Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "force_diry",
+          "label": "Force 2 Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "force_dirz",
+          "label": "Force 2 Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "near_threshold",
+          "label": "Near Branch Tolerance",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "cutoff",
+          "label": "Angle Tolerance",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "threshold",
+          "label": "Small Branch Tolerance",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "neighbour_max",
+          "label": "Max Simultaneous Branches",
+          "type": "parmTemplateType.Int",
+          "value": 1
+        },
+        {
+          "name": "strength",
+          "label": "Smooth Amount",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "filterquality",
+          "label": "Smooth Detail",
+          "type": "parmTemplateType.Int",
+          "value": 2
+        },
+        {
+          "name": "lat_rad_ramp",
+          "label": "Falloff Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 1), (t=1, 0.145833))>"
+        },
+        {
+          "name": "radius_adjust",
+          "label": "Radius Adjust",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "radius_override",
+          "label": "Override Inherited Radius",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "radius",
+          "label": "Radius",
+          "type": "parmTemplateType.Float",
+          "value": 0.416
+        },
+        {
+          "name": "radius_ramp",
+          "label": "Radius Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 1), (t=1, 1))>"
+        },
+        {
+          "name": "prune_override",
+          "label": "Override Pruning",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "up_angle",
+          "label": "Upward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "down_angle",
+          "label": "Downward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir_angle",
+          "label": "Directional Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dirx",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "diry",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dirz",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "up_angle2",
+          "label": "Upward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "down_angle2",
+          "label": "Downward Facing Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir_angle2",
+          "label": "Directional Angle",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir2x",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir2y",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "dir2z",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "del_threshold",
+          "label": "Random Threshold",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "del_interior",
+          "label": "Interior Facing",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "manual_prune",
+          "label": "Manual Prune",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "detangle_toggle",
+          "label": "Detangle",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "grid_",
+          "label": "Grid Behavior",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "intersect_toggle",
+          "label": "Ray Points to Surface",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "tropism_override",
+          "label": "Override Tropism",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_bend",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "bend_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": -1.0
+        },
+        {
+          "name": "bend_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "enable_grav",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "grav_dirx",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "grav_diry",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "grav_dirz",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "grav_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": -0.1
+        },
+        {
+          "name": "grav_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "enable_light",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "light_dirx",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_diry",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_dirz",
+          "label": "Direction",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "enable_thigmo",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "objpath1",
+          "label": "Object 1",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "thigmo_strength",
+          "label": "Strength",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp",
+          "label": "Falloff",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "line_noise_override",
+          "label": "Override Line Noise",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_line_noise",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "type",
+          "label": "Noise Type",
+          "type": "parmTemplateType.String",
+          "value": "pnoise"
+        },
+        {
+          "name": "line_noise_amount",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_size",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rough",
+          "label": "Roughness",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "h",
+          "label": "Step Size",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rand",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "line_noise_offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_amount2",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_size2",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_rough2",
+          "label": "Roughness",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_rand2",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "line_noise_offset2",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp",
+          "label": "Intensity Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "mesh_noise_override",
+          "label": "Override Mesh Noise",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_mesh_noise",
+          "label": "Enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_type",
+          "label": "Type",
+          "type": "parmTemplateType.String",
+          "value": "anoise"
+        },
+        {
+          "name": "mesh_noise_sizex",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "mesh_noise_sizey",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_sizez",
+          "label": "Frequency",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "mesh_noise_rand",
+          "label": "Randomize Offset",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_offset",
+          "label": "Offset",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_amount",
+          "label": "Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "mesh_noise_inherit",
+          "label": "Inherit Parent Intensity",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_rad",
+          "label": "Multiply Intensity by Radius",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp",
+          "label": "Intensity Ramp",
+          "type": "parmTemplateType.Ramp",
+          "value": "<hou.Ramp is_color=False num_keys=2 data=((t=0, 0), (t=1, 1))>"
+        },
+        {
+          "name": "meshing_override",
+          "label": "Override Meshing",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "seam_options",
+          "label": "Intersection Behavior",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "bool_smooth",
+          "label": "Smooth Amount",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "blend_falloff",
+          "label": "Blend Falloff",
+          "type": "parmTemplateType.Float",
+          "value": 0.025
+        },
+        {
+          "name": "uv_blend",
+          "label": "Enable UV Blending",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "uv_blend_dist",
+          "label": "Blend Distance",
+          "type": "parmTemplateType.Float",
+          "value": 0.05
+        },
+        {
+          "name": "uv_blend_smooth",
+          "label": "Blend Falloff",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "endcaptype",
+          "label": "End Cap Type",
+          "type": "parmTemplateType.Menu",
+          "value": 2
+        },
+        {
+          "name": "capdivs",
+          "label": "Cap Divisions",
+          "type": "parmTemplateType.Int",
+          "value": 3
+        },
+        {
+          "name": "triangularpoles",
+          "label": "Triangular Poles",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "capscale",
+          "label": "End Cap Scale",
+          "type": "parmTemplateType.Float",
+          "value": 0.25
+        },
+        {
+          "name": "caproundness",
+          "label": "End Cap Roundness",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "branch_profile",
+          "label": "Custom Branch Profile",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "res_override",
+          "label": "Override Resolution",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "res",
+          "label": "Resolution",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "res_refine",
+          "label": "Refinement Amount",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "divs",
+          "label": "Divisions",
+          "type": "parmTemplateType.Float",
+          "value": 0.2
+        },
+        {
+          "name": "disp_override",
+          "label": "Override Displacement",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "enable_disp",
+          "label": "Enable Displacement",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "disp_texture",
+          "label": "Displacement Texture",
+          "type": "parmTemplateType.String",
+          "value": ""
+        },
+        {
+          "name": "disp_intensity",
+          "label": "Displacement Intensity",
+          "type": "parmTemplateType.Float",
+          "value": 0.1
+        },
+        {
+          "name": "subdiv_amount",
+          "label": "Subdivision Amount",
+          "type": "parmTemplateType.Int",
+          "value": 1
+        },
+        {
+          "name": "disp_reduce_toggle",
+          "label": "Reduce Resolution",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "res_count",
+          "label": "Polygon Count",
+          "type": "parmTemplateType.Int",
+          "value": 1000
+        },
+        {
+          "name": "res_tolerance",
+          "label": "Tolerance",
+          "type": "parmTemplateType.Float",
+          "value": 1e-05
+        },
+        {
+          "name": "vis_override",
+          "label": "Override Visualization",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "vis_toggle",
+          "label": "Enable Visualization Color",
+          "type": "parmTemplateType.Toggle",
+          "value": 0
+        },
+        {
+          "name": "colorr",
+          "label": "Color",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "colorg",
+          "label": "Color",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "colorb",
+          "label": "Color",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "handlelength",
+          "label": "handlelength",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "vectorx",
+          "label": "vector",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "vectory",
+          "label": "vector",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "vectorz",
+          "label": "vector",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "enable",
+          "label": "enable",
+          "type": "parmTemplateType.Toggle",
+          "value": 1
+        },
+        {
+          "name": "ty",
+          "label": "ty",
+          "type": "parmTemplateType.Float",
+          "value": 10.0
+        },
+        {
+          "name": "distribution_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "distribution_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "distribution_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "distribution_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "distribution_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "distribution_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "angle_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "angle_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.23333333432674408
+        },
+        {
+          "name": "angle_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "angle_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "angle_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "angle_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "lat_length_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_length_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_length_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "lat_length_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.30000001192092896
+        },
+        {
+          "name": "lat_length_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_length_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "lat_length_ramp3pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_length_ramp3value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_length_ramp3interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "lat_length_ramp4pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_length_ramp4value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_length_ramp4interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "lat_length_ramp5pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_length_ramp5value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_length_ramp5interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 0
+        },
+        {
+          "name": "inherit_length_profile1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "inherit_length_profile1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "inherit_length_profile1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "inherit_length_profile2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "inherit_length_profile2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "inherit_length_profile2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "ap_rad_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "ap_rad_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "ap_rad_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "ap_rad_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "ap_rad_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "ap_rad_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "lat_rad_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "lat_rad_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_rad_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "lat_rad_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "lat_rad_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.1458333283662796
+        },
+        {
+          "name": "lat_rad_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "radius_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "radius_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "radius_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "radius_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "radius_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "radius_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "bend_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "bend_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "bend_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "bend_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "bend_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 4
+        },
+        {
+          "name": "grav_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "grav_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "grav_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "grav_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "grav_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "grav_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "light_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "light_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "light_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "light_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "thigmo_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "thigmo_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "thigmo_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "thigmo_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "thigmo_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "line_noise_intensity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "line_noise_intensity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "line_noise_intensity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_intensity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "line_noise_intensity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 0.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp1interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2pos",
+          "label": "Position",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2value",
+          "label": "Value",
+          "type": "parmTemplateType.Float",
+          "value": 1.0
+        },
+        {
+          "name": "mesh_noise_intensity_ramp2interp",
+          "label": "Interpolation",
+          "type": "parmTemplateType.Menu",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "node": "trunk",
+      "parameter": "trunk_length",
+      "before": 10.0,
+      "after": 15.0,
+      "geometry_changed": true,
+      "geometry": {
+        "points": 32702,
+        "primitives": 32042,
+        "bounds_min": [
+          -6.543485641479492,
+          -0.002381178317591548,
+          -7.971787929534912
+        ],
+        "bounds_max": [
+          9.721866607666016,
+          24.88102149963379,
+          10.26174545288086
+        ],
+        "size": [
+          16.265352249145508,
+          24.88340267795138,
+          18.23353338241577
+        ],
+        "position_sha256": "213ef354a508948738c837d34b6166c993cb7b857dadeeda73bb88833b145a21",
+        "warnings": []
+      }
+    },
+    {
+      "node": "branches",
+      "parameter": "lat_length",
+      "before": 0.8,
+      "after": 1.2,
+      "geometry_changed": true,
+      "geometry": {
+        "points": 44204,
+        "primitives": 43551,
+        "bounds_min": [
+          -11.782636642456055,
+          -0.0033202976919710636,
+          -14.22211742401123
+        ],
+        "bounds_max": [
+          14.725959777832031,
+          24.379850387573242,
+          11.006091117858887
+        ],
+        "size": [
+          26.508596420288086,
+          24.383170685265213,
+          25.228208541870117
+        ],
+        "position_sha256": "57e7c3bcdbf24a3e7eca05184330086faa30a082c144ef124e19ba6f47fd8389",
+        "warnings": []
+      }
+    },
+    {
+      "node": "branches",
+      "parameter": "num_lat",
+      "before": 8,
+      "after": 12,
+      "geometry_changed": true,
+      "geometry": {
+        "points": 31671,
+        "primitives": 30673,
+        "bounds_min": [
+          -5.889883041381836,
+          -0.0033202976919710636,
+          -6.691085338592529
+        ],
+        "bounds_max": [
+          7.000616550445557,
+          16.398845672607422,
+          5.44843864440918
+        ],
+        "size": [
+          12.890499591827393,
+          16.402165970299393,
+          12.139523983001709
+        ],
+        "position_sha256": "483608258dd41caf051f10f171722de5649c4f8a34519dcbc125c48f37327335",
+        "warnings": []
+      }
+    }
+  ],
+  "baseline": {
+    "points": 22409,
+    "primitives": 21783,
+    "bounds_min": [
+      -5.199958801269531,
+      -0.0033202976919710636,
+      -6.050585746765137
+    ],
+    "bounds_max": [
+      7.000616550445557,
+      16.556833267211914,
+      4.58502197265625
+    ],
+    "size": [
+      12.200575351715088,
+      16.560153564903885,
+      10.635607719421387
+    ],
+    "position_sha256": "3a3ed61164f20fc066caa1a58337a3270f1e3f2fef66dcb931715b1cc9912dcb",
+    "warnings": []
+  }
+}

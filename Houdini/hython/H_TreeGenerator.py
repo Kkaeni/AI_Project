@@ -56,7 +56,7 @@ def make_leaf_param():
     leaf_params = {
         "seed": random.randint(0, 100),
         "pack2": True,
-        "num_lat": random.uniform(0.025, 0.05),  # 작을수록 잎이 촘촘함
+        "num_lat": random.uniform(0.09, 0.15),  # 작을수록 잎이 촘촘함
         "lat_length": random.uniform(0.30, 0.45),
         "lat_length_rand": random.uniform(0.10, 0.25),
         # 추가: 잎의 방향
@@ -98,7 +98,7 @@ def generate_trees(count=5, seed=None):
         # ===== 랜덤 설정 만들기 =====
         trunk_params = make_trunk_params()
         leaf_params = make_leaf_param()
-        simpleleaf_params = make_simpleleaf_params()
+        #simpleleaf_params = make_simpleleaf_params()
 
         # ===== 노드 생성 =====
         geo = obj.createNode("geo", f"TestGeo_{i + 1:02d}")
@@ -128,12 +128,12 @@ def generate_trees(count=5, seed=None):
             branch_params_list.append(branch_params)
 
         leaf_gen = Setting_Tree(geo,leaf_params,"tree_leaf_generator_01","labs::tree_leaf_generator::1.0")
-        simpleleaf_gen = Setting_Tree(geo,simpleleaf_params,"Simpleleaf_01","labs::tree_simple_leaf::1.0")
+        #simpleleaf_gen = Setting_Tree(geo,simpleleaf_params,"Simpleleaf_01","labs::tree_simple_leaf::1.0")
 
         # ===== 노드 연결 =====
         leaf_gen.setInput(0, previous_node, 0)
         leaf_gen.setInput(1, previous_node, 1)
-        leaf_gen.setInput(2, simpleleaf_gen, 0)
+        #leaf_gen.setInput(2, simpleleaf_gen, 0)
 
         geo.layoutChildren()
         leaf_gen.setDisplayFlag(True)
@@ -145,7 +145,7 @@ def generate_trees(count=5, seed=None):
         params.update(trunk_params)
         params["branches"] = branch_params_list
         params.update(leaf_params)
-        params.update(simpleleaf_params)
+        #params.update(simpleleaf_params)
         params["branch_gen_count"] = branch_gen_count
         tree_params.append(params)
 

@@ -138,7 +138,7 @@ def generate_trees(count=5, seed=None):
         geo.layoutChildren()
         leaf_gen.setDisplayFlag(True)
         leaf_gen.setRenderFlag(True)
-        geo.setPosition((i * 3.0, new_row_y))
+        geo.setPosition((i * 5.0, new_row_y))
 
         # 한 나무의 설정을 합쳐서 리스트에 보관합니다. CSV 저장은 다른 파일에서!
         params = {"tree_index": i + 1, "node_path": geo.path()}

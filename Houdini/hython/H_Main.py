@@ -6,7 +6,8 @@ import sys # sys : 현재 실행 중인 Python의 정보를 가져오는 기능
 script_names = [
     "H_TreeGenerator.py",
     "H_PlaceCamera.py",
-    "H_Run_Filpbook.py"
+    "H_Run_Flipbook.py",
+    "H_ExportCSV.py"
 ]
 
 # 폴더 위치 구하기

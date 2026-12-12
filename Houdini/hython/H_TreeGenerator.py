@@ -1,5 +1,6 @@
 from run_hou import get_hou
 import random
+from H_Dataset import save_manifest
 
 def make_trunk_params():
     trunk_params = {
@@ -112,20 +113,20 @@ def generate_trees(count=5, seed=None):
 
         for j in range(branch_gen_count):
             branch_params = make_branch_param()
-            branch_gen = Setting_Tree(geo,branch_params,f"branch_{j+1:02d}","labs::tree_branch_generator::1.2")
-
             if j == 0:
                 first_branch_num = branch_params["num_lat"]
 
             # 기준 개수에서 단계마다 3개씩 감소
             branch_params["num_lat"] = max(2, first_branch_num - j * 3)
+            branch_gen = Setting_Tree(geo,branch_params,f"branch_{j+1:02d}","labs::tree_branch_generator::1.2")
 
             # 새 branch node를 이전 노드에 연결
             branch_gen.setInput(0, previous_node, 0)
             branch_gen.setInput(1, previous_node, 1)
 
             previous_node = branch_gen
-            branch_params_list.append(branch_params)
+            # 노드에 실제 적용된 값을 기록합니다.
+            branch_params_list.append({key: branch_gen.parm(key).eval() for key in branch_params})
 
         leaf_gen = Setting_Tree(geo,leaf_params,"tree_leaf_generator_01","labs::tree_leaf_generator::1.0")
         #simpleleaf_gen = Setting_Tree(geo,simpleleaf_params,"Simpleleaf_01","labs::tree_simple_leaf::1.0")
@@ -140,15 +141,17 @@ def generate_trees(count=5, seed=None):
         leaf_gen.setRenderFlag(True)
         geo.setPosition((i * 5.0, new_row_y))
 
-        # 한 나무의 설정을 합쳐서 리스트에 보관합니다. CSV 저장은 다른 파일에서!
+        # 같은 이름의 seed 등이 덮어써지지 않도록 부위별로 보관합니다.
         params = {"tree_index": i + 1, "node_path": geo.path()}
-        params.update(trunk_params)
+        params["trunk"] = {key: trunk_gen.parm(key).eval() for key in trunk_params}
         params["branches"] = branch_params_list
-        params.update(leaf_params)
+        params["leaf"] = {key: leaf_gen.parm(key).eval() for key in leaf_params}
         #params.update(simpleleaf_params)
         params["branch_gen_count"] = branch_gen_count
         tree_params.append(params)
 
+    # subprocess가 종료되어도 다음 스크립트가 읽을 수 있게 Houdini에 보관합니다.
+    save_manifest(hou, {"samples": tree_params})
     print(f"나무 {len(tree_params)}개 생성 완료")
     return tree_params
 

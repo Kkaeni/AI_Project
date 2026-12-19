@@ -2,7 +2,7 @@ import torch # Tensor 생성, 수학 연산, AI 학습
 # torchvision = 이미지 처리와 컴퓨터 비전 관련 기능
 # transforms = 이미지 크기 조절, 회전, Tensor 변환 등의 기능
 from torchvision import transforms 
-from torch.utils.data import Dataset
+from torch.utils.data import Dataset, DataLoader
 
 from PIL import Image # 이미지 관련 모듈
 
@@ -54,6 +54,21 @@ if __name__ == "__main__":
 
     #데이터셋 객체 생성
     dataset = TreeDataset(csv_path)
+
+    dataloader = DataLoader(
+        # TreeSataset 객체
+        dataset,
+        # 가져올 Sample 개수
+        batch_size = 2,
+        # 데이터를 무작위로 섞을지 설정
+        shuffle = False,
+        # 데이터를 불러올 별도 작업 프로세스 개수
+        new_workers = 0
+    )
+
+    for images, targets in dataloader:
+        print(f"Image Shape : {images.shape}")
+        print(f"target Shape : {targets.shape}")
 
     # 전체 데이터 개수 확인
     print(f"Dataset 개수 : {len(dataset)}")
